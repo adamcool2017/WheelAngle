@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e17">
+
+  <meta name="description" content="WheelAngle tracks wheel rotation using real-time computer vision and measures the number of rotations completed.">
+
+  <!-- Custom WheelAngle browser tab logo -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <title>WheelAngle — Rotation Tracking</title>
+
+  <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">W</span>
+      WHEEL<span>ANGLE</span>
+    </a>
+
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="app.html" class="nav-try">Launch App ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          COMPUTER VISION · ROTATION TRACKING
+        </div>
+
+        <h1>
+          Measure rotation.<br>
+          <span>Understand motion.</span>
+        </h1>
+
+        <p class="hero-description">
+          WheelAngle uses computer vision to track a coloured marker
+          on a rotating wheel. By monitoring its movement around
+          the wheel centre, the system can determine angular position
+          and calculate how many complete rotations have occurred.
+        </p>
+
+        <div class="hero-actions">
+          <a href="app.html" class="primary-button">
+            Try It for Free <span>→</span>
+          </a>
+
+          <a href="#features" class="secondary-button">
+            Explore features
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span>✓</span> Browser-based
+          <span>·</span>
+          <span>✓</span> Computer vision
+          <span>·</span>
+          <span>✓</span> Rotation tracking
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="visual-glow"></div>
+
+        <div class="measurement-card">
+
+          <div class="measurement-top">
+            <span><i></i> ROTATION PREVIEW</span>
+            <span class="preview-tag">ILLUSTRATION</span>
+          </div>
+
+          <div class="wheel-graphic">
+            <div class="wheel-ring ring-outer"></div>
+            <div class="wheel-ring ring-inner"></div>
+            <div class="wheel-cross horizontal"></div>
+            <div class="wheel-cross vertical"></div>
+            <div class="wheel-centre"></div>
+            <div class="wheel-radius"></div>
+            <div class="wheel-marker"></div>
+            <div class="angle-arc"></div>
+            <span class="angle-label">360°</span>
+          </div>
+
+          <div class="measurement-bottom">
+            <div>
+              <small>ROTATIONS COMPLETED</small>
+              <strong>1.00</strong>
+            </div>
+
+            <div class="measurement-status">
+              <i></i> CONCEPT VIEW
+            </div>
+          </div>
+
+        </div>
+
+        <div class="floating-label label-one">
+          <span class="label-dot blue"></span>
+          Marker tracking
+        </div>
+
+        <div class="floating-label label-two">
+          <span class="label-dot green"></span>
+          Rotation counting
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-strip">
+
+      <div>
+        <strong>LIVE</strong>
+        <span>Camera processing</span>
+      </div>
+
+      <div>
+        <strong>360°</strong>
+        <span>One complete revolution</span>
+      </div>
+
+      <div>
+        <strong>CV</strong>
+        <span>Computer vision technology</span>
+      </div>
+
+      <div>
+        <strong>WEB</strong>
+        <span>Browser-based application</span>
+      </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+
+      <div class="section-heading">
+        <div class="eyebrow">CAPABILITIES</div>
+
+        <h2>Understand every rotation.</h2>
+
+        <p>
+          WheelAngle is designed to track a rotating wheel
+          and understand its movement through visual data.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <div class="feature-icon">◎</div>
+          <h3>Marker Detection</h3>
+          <p>
+            Detects a coloured tracking marker on the wheel
+            using real-time computer vision.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">⌖</div>
+          <h3>Centre Calibration</h3>
+          <p>
+            Establishes the wheel centre as the reference
+            point for tracking rotational movement.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">↻</div>
+          <h3>Rotation Tracking</h3>
+          <p>
+            Tracks the marker's movement around the wheel
+            to determine its accumulated rotation.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">⌕</div>
+          <h3>Digital Zoom</h3>
+          <p>
+            Adjusts the camera view to make the marker
+            easier to inspect and track.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">◉</div>
+          <h3>Live Coordinates</h3>
+          <p>
+            Displays the detected marker's coordinates
+            as it moves around the wheel.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">▥</div>
+          <h3>Performance Monitoring</h3>
+          <p>
+            Monitors camera processing performance
+            and provides adjustable detection settings.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="how-it-works">
+
+      <div class="section-heading">
+        <div class="eyebrow">THE PROCESS</div>
+
+        <h2>From movement to rotations.</h2>
+
+        <p>
+          Computer vision transforms the marker's movement
+          into measurable rotational data.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Capture</h3>
+          <p>
+            The camera observes the wheel and detects
+            its coloured tracking marker.
+          </p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Calibrate</h3>
+          <p>
+            The wheel centre is selected to establish
+            the reference point for rotation tracking.
+          </p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Track & Count</h3>
+          <p>
+            The system follows the marker's angular movement
+            and accumulates complete revolutions.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ROTATION EXPLANATION -->
+    <section class="section rotation-section">
+
+      <div class="section-heading">
+        <div class="eyebrow">THE MATHEMATICS</div>
+
+        <h2>One revolution at a time.</h2>
+
+        <p>
+          A complete revolution is 360 degrees.
+          Accumulating angular movement allows the system
+          to determine the total number of rotations.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <div class="feature-icon">¼</div>
+          <h3>90°</h3>
+          <p>One quarter of a rotation.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">½</div>
+          <h3>180°</h3>
+          <p>Half a rotation.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">↻</div>
+          <h3>360°</h3>
+          <p>One complete rotation.</p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
+
+      <div class="eyebrow">READY TO EXPLORE?</div>
+
+      <h2>Start tracking rotation.</h2>
+
+      <p>
+        Open WheelAngle and explore computer vision
+        and wheel rotation measurement.
+      </p>
+
+      <a href="app.html" class="primary-button">
+        Try It for Free <span>→</span>
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <a class="brand" href="index.html">
+      <span class="brand-icon">W</span>
+      WHEEL<span>ANGLE</span>
+    </a>
+
+    <p>Computer vision · Wheel rotation tracking</p>
+
+    <p class="creator">Made by Adam Sayed Ali</p>
+
+    <p class="copyright">
+      © 2026 WheelAngle. All rights reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
