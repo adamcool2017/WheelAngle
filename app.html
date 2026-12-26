@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e17">
+
+  <meta name="description" content="WheelAngle — real-time wheel rotation tracking using computer vision.">
+
+  <!-- WheelAngle browser tab logo -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <title>WheelAngle | Rotation Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">W</span>
+      WHEEL<span>ANGLE</span>
+    </a>
+
+    <a href="index.html" class="secondary-button">
+      ← Back to Home
+    </a>
+  </header>
+
+  <main class="app-container">
+
+    <!-- APP HEADING -->
+    <section class="app-heading">
+
+      <div class="eyebrow">
+        <span class="live-dot"></span>
+        COMPUTER VISION SYSTEM
+      </div>
+
+      <h1>Wheel Rotation Tracker</h1>
+
+      <p>
+        Track a wheel's movement and count its accumulated rotations
+        using real-time camera processing.
+      </p>
+
+    </section>
+
+    <!-- CAMERA AND MEASUREMENTS -->
+    <section class="dashboard">
+
+      <div class="camera-panel">
+
+        <div class="panel-header">
+          <div>
+            <h2>Camera Feed</h2>
+            <p>Live marker detection</p>
+          </div>
+
+          <span id="cameraBadge" class="badge offline">
+            CAMERA OFFLINE
+          </span>
+        </div>
+
+        <div id="cameraStage" class="camera-stage">
+
+          <div id="placeholder" class="placeholder">
+            <div class="placeholder-icon">◎</div>
+            <h3>Camera is not running</h3>
+            <p>Press Start Camera to begin tracking.</p>
+          </div>
+
+          <video
+            id="video"
+            autoplay
+            muted
+            playsinline
+            style="display:none">
+          </video>
+
+          <canvas
+            id="viewCanvas"
+            width="800"
+            height="600"
+            style="display:none">
+          </canvas>
+
+        </div>
+
+        <div class="camera-controls">
+
+          <button id="startBtn" class="primary-button">
+            START CAMERA
+          </button>
+
+          <button id="stopBtn" class="secondary-button" disabled>
+            STOP CAMERA
+          </button>
+
+        </div>
+
+        <div class="control-group">
+
+          <label for="zoom">
+            Camera Zoom
+            <span id="zoomValue">1.0×</span>
+          </label>
+
+          <input
+            id="zoom"
+            type="range"
+            min="1"
+            max="4"
+            step="0.1"
+            value="1">
+
+        </div>
+
+        <div class="control-group">
+
+          <label for="minArea">
+            Minimum Detection Area
+            <span id="areaValue">100 px</span>
+          </label>
+
+          <input
+            id="minArea"
+            type="range"
+            min="10"
+            max="2000"
+            step="10"
+            value="100">
+
+        </div>
+
+      </div>
+
+      <!-- MEASUREMENT PANEL -->
+      <aside class="measurement-panel">
+
+        <div class="panel-header">
+          <div>
+            <h2>Measurements</h2>
+            <p>Live rotation data</p>
+          </div>
+        </div>
+
+        <!-- ROTATION COUNTER -->
+        <div class="rotation-card">
+
+          <span class="metric-label">
+            TOTAL ROTATIONS
+          </span>
+
+          <div class="rotation-number" id="angleValue">
+            0.00 rotations
+          </div>
+
+          <p id="angleInfo">
+            Calibrate wheel centre
+          </p>
+
+        </div>
+
+        <!-- DETECTION STATUS -->
+        <div class="metric-card">
+
+          <span class="metric-label">
+            MARKER STATUS
+          </span>
+
+          <div
+            id="detectionStatus"
+            class="status danger">
+            <span class="status-dot"></span>
+            NO MARKER
+          </div>
+
+        </div>
+
+        <!-- CENTRE CALIBRATION -->
+        <div class="metric-card">
+
+          <span class="metric-label">
+            WHEEL CENTRE
+          </span>
+
+          <strong id="centreValue">
+            NOT CALIBRATED
+          </strong>
+
+          <button
+            id="calibrateBtn"
+            class="secondary-button calibration-button">
+            SELECT WHEEL CENTRE
+          </button>
+
+          <p id="calibrationHint">
+            Start the camera, then select the wheel centre.
+          </p>
+
+        </div>
+
+        <!-- COORDINATES -->
+        <div class="metric-card">
+
+          <span class="metric-label">
+            MARKER COORDINATES
+          </span>
+
+          <strong id="coordinates">
+            X: --- Y: ---
+          </strong>
+
+        </div>
+
+        <!-- FPS -->
+        <div class="metric-card">
+
+          <span class="metric-label">
+            PROCESSING PERFORMANCE
+          </span>
+
+          <strong id="fpsValue">
+            0.0 FPS
+          </strong>
+
+        </div>
+
+        <!-- RESET -->
+        <button
+          id="resetBtn"
+          class="reset-button">
+          RESET CALIBRATION & ROTATIONS
+        </button>
+
+      </aside>
+
+    </section>
+
+    <!-- EXPLANATION -->
+    <section class="information-section">
+
+      <h2>How WheelAngle works</h2>
+
+      <div class="information-grid">
+
+        <article class="information-card">
+          <span>01</span>
+          <h3>Detect</h3>
+          <p>
+            Computer vision searches the camera image
+            for the red tracking marker.
+          </p>
+        </article>
+
+        <article class="information-card">
+          <span>02</span>
+          <h3>Calibrate</h3>
+          <p>
+            Select the centre of the wheel to establish
+            the rotation reference point.
+          </p>
+        </article>
+
+        <article class="information-card">
+          <span>03</span>
+          <h3>Count</h3>
+          <p>
+            The system accumulates angular movement
+            to calculate the total rotations.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+
+    <a href="index.html" class="brand">
+      <span class="brand-icon">W</span>
+      WHEEL<span>ANGLE</span>
+    </a>
+
+    <p>Measure motion. Understand rotation.</p>
+
+    <p class="creator">Made by Adam Sayed Ali</p>
+
+    <p class="copyright">
+      © 2026 WheelAngle. All rights reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
